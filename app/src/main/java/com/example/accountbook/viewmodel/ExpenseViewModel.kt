@@ -141,6 +141,24 @@ class ExpenseViewModel(application: Application) : AndroidViewModel(application)
         return builtIn + _customCategories.value.filter { it !in builtIn }
     }
 
+    
+    fun shiftRange(offset: Int) {
+        val range = _selectedRange.value
+        val cal = Calendar.getInstance()
+        cal.timeInMillis = _rangeStart.value
+        val days = when (range) {
+            TimeRange.TODAY -> 1
+            TimeRange.THIS_WEEK -> 7
+            TimeRange.THIS_MONTH -> 30
+            TimeRange.THIS_YEAR -> 365
+            TimeRange.ALL -> return
+        }
+        cal.add(Calendar.DAY_OF_YEAR, days * offset)
+        _rangeStart.value = cal.timeInMillis
+        cal.add(Calendar.DAY_OF_YEAR, days)
+        _rangeEnd.value = cal.timeInMillis
+    }
+
     private fun getRangeStart(range: TimeRange): Long {
         val cal = Calendar.getInstance()
         when (range) {

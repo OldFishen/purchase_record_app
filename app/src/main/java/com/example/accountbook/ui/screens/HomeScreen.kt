@@ -16,7 +16,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.accountbook.data.database.entity.ExpenseEntity
-import com.example.accountbook.ui.components.BarChart
+import com.example.accountbook.ui.components.StackedBarChart
+import com.example.accountbook.ui.components.buildDayCategories
 import com.example.accountbook.ui.components.TimeRangeSelector
 import com.example.accountbook.ui.components.buildDayTotals
 import com.example.accountbook.viewmodel.ExpenseViewModel
@@ -109,8 +110,8 @@ fun HomeScreen(
                 item {
                     Card(modifier = Modifier.fillMaxWidth()) {
                         Column(modifier = Modifier.padding(12.dp)) {
-                            val dayTotals = buildDayTotals(rangeExpenses)
-                            BarChart(dayTotals = dayTotals)
+                            val dayBreakdowns = buildDayCategories(rangeExpenses, emptyList())
+                            StackedBarChart(dayBreakdowns = dayBreakdowns)
                         }
                     }
                 }
