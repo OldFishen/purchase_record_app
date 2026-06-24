@@ -4,3 +4,4 @@ tools/
 build_output.txt
 *.jpg
 *.png
+app/build/
