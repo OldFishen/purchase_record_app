@@ -229,13 +229,7 @@ fun AnalyticsScreen(
                         StackedBarChart(dayBreakdowns = dayBreakdowns)
                     }
                 }
-                // Simple total bar chart as well
-                val dayTotals = buildDayTotals(filteredExpenses)
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        BarChart(dayTotals = dayTotals)
-                    }
-                }
+
             }
 
             // Statistics summary
